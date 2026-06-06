@@ -11,7 +11,6 @@
             background: #f5f5f5;
         }
 
-        /* HEADER */
         header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -52,6 +51,7 @@
             color: white;
             text-decoration: none;
             font-weight: 500;
+            cursor: pointer;
         }
 
         nav a:hover { color: #ffd700; }
@@ -78,7 +78,6 @@
             font-weight: bold;
         }
 
-        /* HERO */
         .hero {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -110,7 +109,6 @@
             display: inline-block;
         }
 
-        /* CATALOG */
         .catalog {
             padding: 80px 0;
         }
@@ -127,7 +125,6 @@
             margin-bottom: 40px;
         }
 
-        /* FILTERS */
         .filters {
             display: flex;
             justify-content: center;
@@ -153,7 +150,6 @@
             color: white;
         }
 
-        /* PRODUCTS GRID */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -213,13 +209,13 @@
             cursor: pointer;
             font-size: 16px;
             font-weight: bold;
+            transition: background 0.3s;
         }
 
         .add-to-cart:hover {
             background: #764ba2;
         }
 
-        /* CART MODAL */
         .modal {
             display: none;
             position: fixed;
@@ -259,6 +255,7 @@
             border: none;
             font-size: 28px;
             cursor: pointer;
+            color: #999;
         }
 
         .cart-item {
@@ -279,6 +276,7 @@
             height: 30px;
             border-radius: 50%;
             cursor: pointer;
+            font-size: 18px;
         }
 
         .cart-total {
@@ -300,6 +298,7 @@
             color: #667eea;
             border-top: 2px solid #ddd;
             padding-top: 10px;
+            margin-top: 10px;
         }
 
         .form-group {
@@ -310,6 +309,7 @@
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
+            color: #555;
         }
 
         .form-group input,
@@ -320,6 +320,14 @@
             border: 2px solid #e0e0e0;
             border-radius: 8px;
             font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
         }
 
         .checkout-btn {
@@ -332,34 +340,158 @@
             font-size: 18px;
             font-weight: bold;
             cursor: pointer;
+            margin-top: 10px;
         }
 
-        /* FOOTER */
+        .checkout-btn:hover {
+            background: #45a049;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .payment-method {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: #667eea;
+        }
+
+        .payment-method.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .payment-method-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .payment-method-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .card-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .card-details.active {
+            display: block;
+        }
+
+        .card-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .contacts {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+        }
+
         footer {
             background: #333;
             color: white;
             text-align: center;
             padding: 30px 0;
-            margin-top: 50px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 3000;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
         }
 
         @media (max-width: 768px) {
             .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
             .products-grid { grid-template-columns: 1fr; }
+            nav ul { display: none; }
         }
     </style>
 </head>
 <body>
-    <!-- HEADER -->
     <header>
         <div class="container">
             <div class="header-content">
                 <div class="logo">PERFUME <span>9-19</span></div>
                 <nav>
                     <ul>
-                        <li><a href="#home">Главная</a></li>
-                        <li><a href="#catalog">Каталог</a></li>
-                        <li><a href="#contacts">Контакты</a></li>
+                        <li><a onclick="scrollToSection('home')">Главная</a></li>
+                        <li><a onclick="scrollToSection('catalog')">Каталог</a></li>
+                        <li><a onclick="scrollToSection('contacts')">Контакты</a></li>
                     </ul>
                 </nav>
                 <div class="cart-icon" onclick="openCart()">
@@ -370,53 +502,46 @@
         </div>
     </header>
 
-    <!-- HERO -->
     <section class="hero" id="home">
         <div class="container">
             <h1>Оригинальная парфюмерия оптом</h1>
             <p>Прямые поставки из Турции и ОАЭ • Лучшие цены</p>
-            <a href="#catalog" class="btn-primary">Смотреть каталог</a>
+            <button class="btn-primary" onclick="scrollToSection('catalog')">Смотреть каталог</button>
         </div>
     </section>
 
-    <!-- CATALOG -->
     <section class="catalog" id="catalog">
         <div class="container">
             <h2 class="section-title">Каталог товаров</h2>
             <p class="section-subtitle">Выберите товары и добавьте в корзину</p>
             
-            <!-- FILTERS -->
             <div class="filters">
-                <button class="filter-btn active" onclick="filterProducts('all')">Все</button>
-                <button class="filter-btn" onclick="filterProducts('male')">Мужские</button>
-                <button class="filter-btn" onclick="filterProducts('female')">Женские</button>
-                <button class="filter-btn" onclick="filterProducts('unisex')">Унисекс</button>
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="male">Мужские</button>
+                <button class="filter-btn" data-filter="female">Женские</button>
+                <button class="filter-btn" data-filter="unisex">Унисекс</button>
             </div>
 
-            <!-- PRODUCTS -->
-            <div class="products-grid" id="productsGrid">
-                <!-- ТОВАРЫ БУДУТ ЗДЕСЬ -->
-            </div>
+            <div class="products-grid" id="productsGrid"></div>
         </div>
     </section>
 
-    <!-- CONTACTS -->
-    <section class="contacts" id="contacts" style="padding: 80px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <section class="contacts" id="contacts">
         <div class="container">
             <h2 class="section-title" style="color: white;">Контакты</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
-                <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; text-align: center;">
-                    <div style="font-size: 48px; margin-bottom: 15px;">📱</div>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
                     <h3>Telegram</h3>
-                    <p><a href="https://t.me/PERFUME_9_19" style="color: white;">@PERFUME_9_19</a></p>
+                    <p><a href="https://t.me/PERFUME_9_19" target="_blank">@PERFUME_9_19</a></p>
                 </div>
-                <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; text-align: center;">
-                    <div style="font-size: 48px; margin-bottom: 15px;">📞</div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
                     <h3>Телефон</h3>
-                    <p>+7 (999) 123-45-67</p>
+                    <p><a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
                 </div>
-                <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; text-align: center;">
-                    <div style="font-size: 48px; margin-bottom: 15px;">📍</div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
                     <h3>Адрес</h3>
                     <p>г. Махачкала</p>
                 </div>
@@ -430,7 +555,6 @@
         </div>
     </footer>
 
-    <!-- CART MODAL -->
     <div class="modal" id="cartModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -457,28 +581,60 @@
                         <span id="totalAmount">0 ₽</span>
                     </div>
                 </div>
+
+                <h3 style="margin: 20px 0 15px;">Способ оплаты</h3>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="card" onclick="selectPayment('card')">
+                        <div class="payment-method-icon">💳</div>
+                        <div class="payment-method-name">Картой онлайн</div>
+                    </div>
+                    <div class="payment-method" data-method="transfer" onclick="selectPayment('transfer')">
+                        <div class="payment-method-icon">🏦</div>
+                        <div class="payment-method-name">Перевод на карту</div>
+                    </div>
+                    <div class="payment-method" data-method="cash" onclick="selectPayment('cash')">
+                        <div class="payment-method-icon">💵</div>
+                        <div class="payment-method-name">Наличными</div>
+                    </div>
+                </div>
+
+                <div class="card-details" id="cardDetails">
+                    <h4>Реквизиты для оплаты:</h4>
+                    <div class="card-number">2200 1234 5678 9012</div>
+                    <p style="text-align: center; color: #666;">Получатель: ИП Иванов И.И.</p>
+                    <p style="text-align: center; color: #666;">Банк: Сбербанк</p>
+                    <button class="copy-btn" onclick="copyCardNumber()">📋 Скопировать номер карты</button>
+                </div>
+
                 <div class="form-group">
                     <label>Имя *</label>
-                    <input type="text" id="clientName">
+                    <input type="text" id="clientName" placeholder="Иван Иванов">
                 </div>
                 <div class="form-group">
                     <label>Телефон *</label>
-                    <input type="tel" id="clientPhone">
+                    <input type="tel" id="clientPhone" placeholder="+7 (999) 123-45-67">
                 </div>
                 <div class="form-group">
-                    <label>Город *</label>
+                    <label>Город доставки *</label>
                     <select id="deliveryCity" onchange="calcDelivery()">
                         <option value="">Выберите город</option>
                         <option value="Махачкала">Махачкала (бесплатно)</option>
                         <option value="Каспийск">Каспийск (300 ₽)</option>
                         <option value="Дербент">Дербент (500 ₽)</option>
+                        <option value="Хасавюрт">Хасавюрт (500 ₽)</option>
+                        <option value="Избербаш">Избербаш (400 ₽)</option>
                         <option value="Москва">Москва (700 ₽)</option>
-                        <option value="Другой город">Другой город (600 ₽)</option>
+                        <option value="Другой город Дагестана">Другой город Дагестана (600 ₽)</option>
+                        <option value="Другой регион РФ">Другой регион РФ (от 900 ₽)</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Адрес *</label>
-                    <textarea id="clientAddress" rows="3"></textarea>
+                    <label>Адрес доставки *</label>
+                    <textarea id="clientAddress" rows="3" placeholder="Улица, дом, квартира"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="clientComment" rows="2" placeholder="Необязательно"></textarea>
                 </div>
                 <button class="checkout-btn" onclick="submitOrder()">✅ Оформить заказ</button>
             </div>
@@ -486,81 +642,32 @@
     </div>
 
     <script>
-        // ============================================
-        // 📦 ДОБАВЬТЕ СЮДА ВАШИ ТОВАРЫ ИЗ ТАБЛИЦЫ
-        // ============================================
         const products = [
-            {
-                id: 1,
-                name: "Tom Ford Lost Cherry",
-                price: 3500,
-                desc: "100 мл • Тестер",
-                category: "female",
-                emoji: "🍒"
-            },
-            {
-                id: 2,
-                name: "Dior Sauvage",
-                price: 4200,
-                desc: "100 мл • Мужской",
-                category: "male",
-                emoji: "🌊"
-            },
-            {
-                id: 3,
-                name: "Chanel №5",
-                price: 5800,
-                desc: "100 мл • Женский",
-                category: "female",
-                emoji: "🌸"
-            },
-            {
-                id: 4,
-                name: "YSL Libre",
-                price: 4900,
-                desc: "90 мл • Женский",
-                category: "female",
-                emoji: "💜"
-            },
-            {
-                id: 5,
-                name: "Creed Aventus",
-                price: 8500,
-                desc: "100 мл • Мужской",
-                category: "male",
-                emoji: "🍎"
-            },
-            {
-                id: 6,
-                name: "Baccarat Rouge 540",
-                price: 12000,
-                desc: "70 мл • Унисекс",
-                category: "unisex",
-                emoji: "✨"
-            },
-            // СКОПИРУЙТЕ ЭТОТ БЛОК И ДОБАВЬТЕ СВОИ ТОВАРЫ:
-            /*
-            {
-                id: 7,
-                name: "Название товара",
-                price: 0000,
-                desc: "Объем • Описание",
-                category: "male/female/unisex",
-                emoji: "🎁"
-            },
-            */
+            { id: 1, name: "Tom Ford Lost Cherry", price: 3500, desc: "100 мл • Тестер", category: "female", emoji: "🍒" },
+            { id: 2, name: "Dior Sauvage", price: 4200, desc: "100 мл • Мужской", category: "male", emoji: "🌊" },
+            { id: 3, name: "Chanel №5", price: 5800, desc: "100 мл • Женский", category: "female", emoji: "🌸" },
+            { id: 4, name: "YSL Libre", price: 4900, desc: "90 мл • Женский", category: "female", emoji: "💜" },
+            { id: 5, name: "Creed Aventus", price: 8500, desc: "100 мл • Мужской", category: "male", emoji: "🍎" },
+            { id: 6, name: "Baccarat Rouge 540", price: 12000, desc: "70 мл • Унисекс", category: "unisex", emoji: "✨" },
+            { id: 7, name: "Tom Ford Black Orchid", price: 6200, desc: "100 мл • Женский", category: "female", emoji: "🌹" },
+            { id: 8, name: "Versace Eros", price: 3800, desc: "100 мл • Мужской", category: "male", emoji: "🌿" }
         ];
 
         let cart = [];
         let deliveryPrice = 0;
-        let currentFilter = 'all';
+        let selectedPayment = '';
 
-        // Render products
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
-            const filtered = currentFilter === 'all' 
-                ? products 
-                : products.filter(p => p.category === currentFilter);
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            const filtered = activeFilter === 'all' ? products : products.filter(p => p.category === activeFilter);
             
             grid.innerHTML = filtered.map(product => `
                 <div class="product-card">
@@ -575,31 +682,21 @@
             `).join('');
         }
 
-        function filterProducts(category) {
-            currentFilter = category;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.textContent === 
-                    (category === 'all' ? 'Все' : 
-                     category === 'male' ? 'Мужские' : 
-                     category === 'female' ? 'Женские' : 'Унисекс')) {
-                    btn.classList.add('active');
-                }
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderProducts();
             });
-            renderProducts();
-        }
+        });
 
         function addToCart(id) {
             const product = products.find(p => p.id === id);
-            cart.push(product);
-            updateCartCount();
-            
-            // Show notification
-            const notif = document.createElement('div');
-            notif.style.cssText = 'position: fixed; top: 100px; right: 20px; background: #4CAF50; color: white; padding: 15px 25px; border-radius: 10px; z-index: 3000;';
-            notif.textContent = `✅ ${product.name} добавлен в корзину`;
-            document.body.appendChild(notif);
-            setTimeout(() => notif.remove(), 2000);
+            if (product) {
+                cart.push(product);
+                updateCartCount();
+                showNotification(`✅ ${product.name} добавлен в корзину`);
+            }
         }
 
         function removeFromCart(index) {
@@ -664,8 +761,11 @@
                 'Махачкала': 0,
                 'Каспийск': 300,
                 'Дербент': 500,
+                'Хасавюрт': 500,
+                'Избербаш': 400,
                 'Москва': 700,
-                'Другой город': 600
+                'Другой город Дагестана': 600,
+                'Другой регион РФ': 900
             };
             deliveryPrice = prices[city] || 0;
             document.getElementById('deliveryCost').textContent = deliveryPrice === 0 ? 'Бесплатно' : deliveryPrice + ' ₽';
@@ -674,19 +774,52 @@
             document.getElementById('totalAmount').textContent = (subtotal + deliveryPrice).toLocaleString() + ' ₽';
         }
 
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            document.querySelector(`[data-method="${method}"]`).classList.add('selected');
+            
+            const cardDetails = document.getElementById('cardDetails');
+            if (method === 'card' || method === 'transfer') {
+                cardDetails.classList.add('active');
+            } else {
+                cardDetails.classList.remove('active');
+            }
+        }
+
+        function copyCardNumber() {
+            const cardNumber = '2200123456789012';
+            navigator.clipboard.writeText(cardNumber).then(() => {
+                showNotification('✅ Номер карты скопирован!');
+            });
+        }
+
         function submitOrder() {
             const name = document.getElementById('clientName').value.trim();
             const phone = document.getElementById('clientPhone').value.trim();
             const city = document.getElementById('deliveryCity').value;
             const address = document.getElementById('clientAddress').value.trim();
+            const comment = document.getElementById('clientComment').value.trim();
 
             if (!name || !phone || !city || !address) {
-                alert('Заполните все обязательные поля!');
+                alert('⚠️ Заполните все обязательные поля!');
                 return;
             }
 
+            if (!selectedPayment) {
+                alert('⚠️ Выберите способ оплаты!');
+                return;
+            }
+
+            const paymentNames = {
+                'card': 'Картой онлайн',
+                'transfer': 'Перевод на карту',
+                'cash': 'Наличными при получении'
+            };
+
             let orderText = `🔥 НОВЫЙ ЗАКАЗ С САЙТА 🔥\n\n`;
-            orderText += `👤 Клиент: ${name}\n📱 Телефон: ${phone}\n\n`;
+            orderText += `👤 Клиент: ${name}\n`;
+            orderText += `📱 Телефон: ${phone}\n\n`;
             orderText += `📦 ТОВАРЫ:\n`;
             
             cart.forEach((item, i) => {
@@ -695,30 +828,54 @@
 
             const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
             orderText += `\n💰 Товары: ${subtotal.toLocaleString()} ₽\n`;
-            orderText += `🚚 Доставка: ${deliveryPrice === 0 ? 'Бесплатно' : deliveryPrice + ' ₽'}\n`;
+            orderText += `🚚 Доставка в ${city}: ${deliveryPrice === 0 ? 'Бесплатно' : deliveryPrice + ' ₽'}\n`;
             orderText += `💵 ИТОГО: ${(subtotal + deliveryPrice).toLocaleString()} ₽\n\n`;
+            orderText += `💳 Оплата: ${paymentNames[selectedPayment]}\n\n`;
             orderText += `📍 Адрес: ${city}, ${address}\n\n`;
+
+            if (comment) {
+                orderText += `💬 Комментарий: ${comment}\n\n`;
+            }
+
             orderText += `Жду подтверждения!`;
 
-            navigator.clipboard.writeText(orderText);
-            alert('✅ Заказ оформлен!\n\nТекст скопирован. Сейчас откроется Telegram - вставьте текст (Ctrl+V).');
-            
-            setTimeout(() => {
-                window.open('https://t.me/PERFUME_9_19', '_blank');
-            }, 500);
+            navigator.clipboard.writeText(orderText).then(() => {
+                showNotification('✅ Заказ оформлен! Текст скопирован.');
+                
+                setTimeout(() => {
+                    window.open('https://t.me/PERFUME_9_19', '_blank');
+                }, 1000);
 
-            cart = [];
-            updateCartCount();
-            closeCart();
+                cart = [];
+                updateCartCount();
+                closeCart();
+                
+                document.getElementById('clientName').value = '';
+                document.getElementById('clientPhone').value = '';
+                document.getElementById('deliveryCity').value = '';
+                document.getElementById('clientAddress').value = '';
+                document.getElementById('clientComment').value = '';
+                selectedPayment = '';
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                document.getElementById('cardDetails').classList.remove('active');
+            });
         }
 
-        // Close modal on outside click
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
         window.onclick = function(event) {
             const modal = document.getElementById('cartModal');
-            if (event.target === modal) closeCart();
+            if (event.target === modal) {
+                closeCart();
+            }
         }
 
-        // Initial render
         renderProducts();
     </script>
 </body>
